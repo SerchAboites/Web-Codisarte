@@ -1,4 +1,3 @@
-import './styles/main.css';
 import { HeroScene } from './three/HeroScene.js';
 import { AutomationScene } from './three/AutomationScene.js';
 
