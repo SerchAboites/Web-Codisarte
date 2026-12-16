@@ -21,11 +21,11 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=3" />
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"
+          "three": "./assets/vendor/three.module.min.js"
         }
       }
     </script>
@@ -721,7 +721,18 @@
               <div class="contact-channels">
                 <div class="channel-item">
                   <span class="channel-label">Correo directo</span>
-                  <a href="mailto:hola@codisarte.com" class="channel-value">hola@codisarte.com</a>
+                  <a href="mailto:contacto@codisarte.com" class="channel-value">contacto@codisarte.com</a>
+                </div>
+                <div class="channel-item">
+                  <span class="channel-label">WhatsApp directo</span>
+                  <a
+                    href="https://wa.me/525612514980?text=Hola%20Codisarte%2C%20me%20interesa%20cotizar%20un%20proyecto"
+                    class="channel-value"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    +52 56 1251 4980
+                  </a>
                 </div>
                 <div class="channel-item">
                   <span class="channel-label">Atención comercial</span>
@@ -815,9 +826,27 @@
                     Nuestro equipo revisará los detalles de tu proyecto y te contactará muy pronto.
                   </p>
                 </div>
-                <button type="button" class="btn btn-glass btn-sm" id="reset-form-btn">
-                  Enviar otra consulta
-                </button>
+                <div class="success-actions">
+                  <a
+                    href="https://wa.me/525612514980"
+                    id="success-whatsapp-link"
+                    class="btn btn-primary btn-sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Enviar por WhatsApp
+                  </a>
+                  <a
+                    href="mailto:contacto@codisarte.com"
+                    id="success-email-link"
+                    class="btn btn-glass btn-sm"
+                  >
+                    Enviar por correo
+                  </a>
+                  <button type="button" class="btn btn-glass btn-sm" id="reset-form-btn">
+                    Enviar otra consulta
+                  </button>
+                </div>
               </div>
             </form>
           </div>
@@ -862,9 +891,24 @@
         <div class="footer-links-group">
           <h4>Conecta</h4>
           <a href="#contacto">Cotizar proyecto</a>
-          <a href="mailto:hola@codisarte.com">hola@codisarte.com</a>
+          <a href="mailto:contacto@codisarte.com">contacto@codisarte.com</a>
+          <a
+            href="https://wa.me/525612514980?text=Hola%20Codisarte%2C%20me%20interesa%20cotizar%20un%20proyecto"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp: +52 56 1251 4980
+          </a>
           <div class="social-row">
-            <a href="#contacto" class="social-pill" aria-label="WhatsApp Codisarte">WA</a>
+            <a
+              href="https://wa.me/525612514980?text=Hola%20Codisarte%2C%20me%20interesa%20cotizar%20un%20proyecto"
+              class="social-pill"
+              aria-label="WhatsApp Codisarte"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WA
+            </a>
             <a href="#contacto" class="social-pill" aria-label="LinkedIn Codisarte">IN</a>
             <a href="#contacto" class="social-pill" aria-label="Instagram Codisarte">IG</a>
           </div>
@@ -915,6 +959,6 @@
       </div>
     </div>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.js?v=3"></script>
   </body>
 </html>

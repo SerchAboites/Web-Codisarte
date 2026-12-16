@@ -345,6 +345,8 @@ function initContactForm() {
   const submitBtn = document.getElementById('submit-btn');
   const successBox = document.getElementById('form-success');
   const successSummary = document.getElementById('form-success-summary');
+  const whatsappLink = document.getElementById('success-whatsapp-link');
+  const emailLink = document.getElementById('success-email-link');
   const resetBtn = document.getElementById('reset-form-btn');
 
   chips.forEach((chip) => {
@@ -388,7 +390,27 @@ function initContactForm() {
     const companyNote = company ? ` para ${company}` : '';
 
     if (successSummary) {
-      successSummary.textContent = `Gracias, ${name}. Recibimos tu solicitud${companyNote} enfocada en: ${servicesText}. Te responderemos a ${contact} en breve.`;
+      successSummary.textContent = `Gracias, ${name}. Preparamos tu solicitud${companyNote} enfocada en: ${servicesText}. Puedes enviarla directo por WhatsApp o correo ahora mismo.`;
+    }
+
+    const fullSummary = [
+      `Hola Codisarte, quiero cotizar un proyecto:`,
+      `Nombre: ${name}`,
+      company ? `Empresa: ${company}` : null,
+      `Contacto: ${contact}`,
+      `Servicios: ${servicesText}`,
+      `Detalles: ${message}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    if (whatsappLink) {
+      whatsappLink.href = `https://wa.me/525612514980?text=${encodeURIComponent(fullSummary)}`;
+    }
+    if (emailLink) {
+      emailLink.href = `mailto:contacto@codisarte.com?subject=${encodeURIComponent(
+        'Cotización de proyecto - Codisarte'
+      )}&body=${encodeURIComponent(fullSummary)}`;
     }
 
     form.querySelectorAll('.form-group, #submit-btn').forEach((el) => {
@@ -419,38 +441,77 @@ function initScrollReveal() {
     return;
   }
 
+  document.documentElement.classList.add('has-reveal');
+
+  const revealVisible = () => {
+    const thresholdY = window.innerHeight * 1.05;
+    elements.forEach((el) => {
+      if (el.getBoundingClientRect().top <= thresholdY) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+
+  revealVisible();
+
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           entry.target.classList.add('is-visible');
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
   );
 
-  elements.forEach((el) => observer.observe(el));
+  elements.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      observer.observe(el);
+    }
+  });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const heroCanvas = document.getElementById('hero-canvas');
-  const automationCanvas = document.getElementById('automation-canvas');
-
-  const heroScene = new HeroScene(heroCanvas);
-  const automationScene = new AutomationScene(automationCanvas);
-  automationScene.setMode('ai-bot');
-
+function boot() {
   initNavbar();
   initSpotlightCards();
-  initAutomationTabs(automationScene);
   initProjectModal();
   initContactForm();
   initScrollReveal();
 
+  let heroScene = null;
+  let automationScene = null;
+
+  try {
+    const heroCanvas = document.getElementById('hero-canvas');
+    if (heroCanvas) {
+      heroScene = new HeroScene(heroCanvas);
+    }
+  } catch (err) {
+    console.warn('[Codisarte] Error inicializando HeroScene:', err);
+  }
+
+  try {
+    const automationCanvas = document.getElementById('automation-canvas');
+    if (automationCanvas) {
+      automationScene = new AutomationScene(automationCanvas);
+      automationScene.setMode('ai-bot');
+    }
+  } catch (err) {
+    console.warn('[Codisarte] Error inicializando AutomationScene:', err);
+  }
+
+  initAutomationTabs(automationScene);
+
   window.addEventListener('beforeunload', () => {
-    heroScene.dispose();
-    automationScene.dispose();
+    heroScene?.dispose();
+    automationScene?.dispose();
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+  boot();
+}
