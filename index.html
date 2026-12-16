@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codisarte | Diseño Web 3D, Bots de IA, Automatización &amp; Software a la Medida</title>
+    <meta
+      name="description"
+      content="Codisarte: estudio de diseño y desarrollo de aplicaciones web modernas, marketing digital con automatización, implementación de bots de IA y software a la medida."
+    />
+    <meta property="og:title" content="Codisarte — Ingeniería Web, Bots de IA & Automatización" />
+    <meta
+      property="og:description"
+      content="Diseñamos aplicaciones web de alto impacto, bots con inteligencia artificial, flujos automatizados y software a la medida."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fixed Three.js Hero & Ambient Backdrop -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--purple" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-link" aria-label="Codisarte Inicio">
+          <img
+            src="./assets/codisarte-logo.png"
+            alt="Codisarte"
+            class="brand-logo"
+            width="164"
+            height="40"
+          />
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#servicios" class="nav-link">Servicios</a>
+          <a href="#ia-automatizacion" class="nav-link">Bots &amp; IA</a>
+          <a href="#proceso" class="nav-link">Proceso</a>
+          <a href="#proyectos" class="nav-link">Proyectos</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contacto" class="btn btn-primary btn-sm">Cotizar proyecto</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+          <a href="#servicios" class="mobile-nav-link">Servicios</a>
+          <a href="#ia-automatizacion" class="mobile-nav-link">Bots &amp; IA</a>
+          <a href="#proceso" class="mobile-nav-link">Proceso</a>
+          <a href="#proyectos" class="mobile-nav-link">Proyectos</a>
+          <a href="#contacto" class="mobile-nav-link">Contacto</a>
+          <a href="#contacto" class="btn btn-primary btn-block mobile-cta">Cotizar proyecto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero section" id="inicio">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <div class="eyebrow-pill reveal">
+              <img
+                src="./assets/codisarte-icon.png"
+                alt=""
+                class="eyebrow-icon"
+                width="20"
+                height="20"
+              />
+              <span>Estudio Digital · Bots de IA · Software a la Medida</span>
+            </div>
+
+            <h1 class="hero-title reveal">
+              Diseñamos experiencias web,
+              <span class="text-gradient">bots de IA y automatización</span>
+              que multiplican tu crecimiento.
+            </h1>
+
+            <p class="hero-subtitle reveal">
+              En <strong>Codisarte</strong> fusionamos diseño interactivo 3D, ingeniería web de alto
+              rendimiento, marketing digital automatizado e inteligencia artificial aplicada para
+              convertir visitantes en clientes las 24 horas.
+            </p>
+
+            <div class="hero-actions reveal">
+              <a href="#contacto" class="btn btn-primary btn-lg">
+                <span>Iniciar proyecto</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#servicios" class="btn btn-glass btn-lg">Explorar servicios</a>
+            </div>
+
+            <div class="hero-metrics reveal" aria-label="Indicadores clave de Codisarte">
+              <div class="metric-card">
+                <span class="metric-value" data-counter="24/7">24/7</span>
+                <span class="metric-label">Bots IA activos</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" data-counter="+3x">+3x</span>
+                <span class="metric-label">Conversión automatizada</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" data-counter="100%">100%</span>
+                <span class="metric-label">Software a la medida</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" data-counter="< 1s">&lt; 1s</span>
+                <span class="metric-label">Webs ultrarrápidas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-spacer" aria-hidden="true">
+            <div class="hero-badge-floating">
+              <span class="status-dot"></span>
+              <span>Núcleo WebGL Three.js en vivo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Bento Grid -->
+      <section class="section" id="servicios">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag">Capacidades Codisarte</span>
+            <h2 class="section-title">
+              Soluciones digitales diseñadas para <span class="text-gradient">escalar sin límites</span>
+            </h2>
+            <p class="section-desc">
+              Cada pilar combina arquitectura sólida, estética de vanguardia y automatización real
+              orientada a resultados medibles.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <!-- Card 1: Web Design & Development -->
+            <article class="service-card spotlight-card reveal">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="service-card-inner">
+                <div class="service-icon-wrap" aria-hidden="true">
+                  <!-- Custom SVG styled after Codisarte's geometric "A" & circular nodes -->
+                  <svg class="codisarte-icon-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="iconGrad1" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="55%" stop-color="#8b5cf6" />
+                        <stop offset="100%" stop-color="#06b6d4" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="10" r="3" fill="url(#iconGrad1)" />
+                    <circle cx="15" cy="20" r="3.4" fill="url(#iconGrad1)" />
+                    <circle cx="49" cy="46" r="2.8" fill="url(#iconGrad1)" />
+                    <path
+                      d="M15 20L10 52L46 30L54 52"
+                      stroke="url(#iconGrad1)"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M22 44L32 18L43 48"
+                      stroke="url(#iconGrad1)"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <rect x="24" y="34" width="16" height="9" rx="2.5" stroke="#06b6d4" stroke-width="2" />
+                  </svg>
+                </div>
+
+                <div class="service-meta">01 · WEB &amp; EXPERIENCIAS 3D</div>
+                <h3 class="service-title">Diseño &amp; Desarrollo de Aplicaciones Web</h3>
+                <p class="service-text">
+                  Creamos sitios corporativos, landing pages de alta conversión y aplicaciones web
+                  interactivas con animaciones 3D en Three.js, UX/UI moderno y velocidad sobresaliente.
+                </p>
+                <ul class="service-tags">
+                  <li>Three.js &amp; WebGL</li>
+                  <li>UI/UX Premium</li>
+                  <li>React / Next.js</li>
+                  <li>SEO Técnico</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Card 2: AI Bots -->
+            <article class="service-card spotlight-card reveal">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="service-card-inner">
+                <div class="service-icon-wrap" aria-hidden="true">
+                  <svg class="codisarte-icon-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="iconGrad2" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#a855f7" />
+                        <stop offset="55%" stop-color="#3b82f6" />
+                        <stop offset="100%" stop-color="#06b6d4" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="11" r="3" fill="url(#iconGrad2)" />
+                    <circle cx="32" cy="31" r="3.6" fill="#06b6d4" />
+                    <circle cx="32" cy="51" r="3.4" fill="url(#iconGrad2)" />
+                    <circle cx="15" cy="24" r="3" fill="url(#iconGrad2)" />
+                    <circle cx="49" cy="24" r="3" fill="url(#iconGrad2)" />
+                    <path
+                      d="M15 24L11 49L32 39L53 49L49 24"
+                      stroke="url(#iconGrad2)"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M20 43L32 17L44 43"
+                      stroke="url(#iconGrad2)"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="service-meta">02 · INTELIGENCIA ARTIFICIAL</div>
+                <h3 class="service-title">Implementación de Bots de IA</h3>
+                <p class="service-text">
+                  Agentes conversacionales entrenados con la base de conocimiento de tu empresa para
+                  atender clientes en WhatsApp, Web e Instagram, calificar leads y agendar citas 24/7.
+                </p>
+                <ul class="service-tags">
+                  <li>WhatsApp API</li>
+                  <li>Agentes RAG</li>
+                  <li>Calificación Leads</li>
+                  <li>Citas en CRM</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Card 3: Digital Marketing & Automation -->
+            <article class="service-card spotlight-card reveal">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="service-card-inner">
+                <div class="service-icon-wrap" aria-hidden="true">
+                  <svg class="codisarte-icon-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="iconGrad3" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="50%" stop-color="#6366f1" />
+                        <stop offset="100%" stop-color="#a855f7" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="48" cy="14" r="3.2" fill="#06b6d4" />
+                    <circle cx="20" cy="22" r="3.2" fill="url(#iconGrad3)" />
+                    <circle cx="34" cy="49" r="3.6" fill="url(#iconGrad3)" />
+                    <path
+                      d="M12 49L26 26L37 36L50 18"
+                      stroke="url(#iconGrad3)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M20 22L12 49L49 33L54 50"
+                      stroke="url(#iconGrad3)"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-opacity="0.8"
+                    />
+                  </svg>
+                </div>
+
+                <div class="service-meta">03 · GROWTH &amp; FLUJOS</div>
+                <h3 class="service-title">Marketing Digital con Automatización</h3>
+                <p class="service-text">
+                  Diseñamos embudos inteligentes conectados a tu CRM, secuencias automáticas de
+                  seguimiento multicanal y campañas optimizadas con analítica en tiempo real.
+                </p>
+                <ul class="service-tags">
+                  <li>Embudos &amp; CRM</li>
+                  <li>n8n / Make</li>
+                  <li>Email &amp; WhatsApp</li>
+                  <li>Meta &amp; Google Ads</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Card 4: Custom Applications -->
+            <article class="service-card spotlight-card reveal">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="service-card-inner">
+                <div class="service-icon-wrap" aria-hidden="true">
+                  <svg class="codisarte-icon-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="iconGrad4" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#06b6d4" />
+                        <stop offset="50%" stop-color="#3b82f6" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="10" r="3" fill="url(#iconGrad4)" />
+                    <circle cx="17" cy="19" r="3.2" fill="url(#iconGrad4)" />
+                    <circle cx="32" cy="34" r="3.4" fill="#06b6d4" />
+                    <circle cx="32" cy="52" r="3.4" fill="url(#iconGrad4)" />
+                    <path
+                      d="M17 19L11 50L45 29L54 51"
+                      stroke="url(#iconGrad4)"
+                      stroke-width="2.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M23 44L32 16L41 44"
+                      stroke="url(#iconGrad4)"
+                      stroke-width="2.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M13 31L21 31M43 31L51 31"
+                      stroke="#8b5cf6"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="service-meta">04 · INGENIERÍA A LA MEDIDA</div>
+                <h3 class="service-title">Aplicaciones a la Medida</h3>
+                <p class="service-text">
+                  Construimos plataformas SaaS, portales de clientes, ERPs ligeros, APIs robustas e
+                  integraciones personalizadas que se adaptan al 100% a tu operación.
+                </p>
+                <ul class="service-tags">
+                  <li>SaaS &amp; Dashboards</li>
+                  <li>APIs &amp; Webhooks</li>
+                  <li>Integración ERP</li>
+                  <li>Arquitectura Cloud</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D AI & Automation Ecosystem -->
+      <section class="section automation-section" id="ia-automatizacion">
+        <div class="container">
+          <div class="automation-grid">
+            <div class="automation-info reveal">
+              <span class="section-tag">Ecosistema 3D Interactivo</span>
+              <h2 class="section-title">
+                Tu negocio operando en <span class="text-gradient">piloto automático inteligente</span>
+              </h2>
+              <p class="section-desc">
+                Explora cómo conectamos tus canales digitales con modelos de IA, automatizaciones y
+                software propietario en un único flujo sincronizado.
+              </p>
+
+              <!-- Mode Tabs -->
+              <div class="mode-tabs" role="tablist" aria-label="Modos de arquitectura digital">
+                <button
+                  type="button"
+                  class="mode-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-mode="ai-bot"
+                >
+                  Bots de IA 24/7
+                </button>
+                <button
+                  type="button"
+                  class="mode-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-mode="marketing"
+                >
+                  Marketing Automatizado
+                </button>
+                <button
+                  type="button"
+                  class="mode-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-mode="custom-app"
+                >
+                  Apps a la Medida
+                </button>
+              </div>
+
+              <!-- Dynamic Mode Content -->
+              <div class="mode-panel glass-panel" id="mode-panel">
+                <div class="mode-panel-header">
+                  <span class="mode-badge" id="mode-badge">FLUJO CONVERSACIONAL IA</span>
+                  <span class="mode-kpi" id="mode-kpi">Respuesta &lt; 2 seg</span>
+                </div>
+                <p class="mode-description" id="mode-description">
+                  Un agente inteligente conectado a WhatsApp, sitio web y tu base de conocimiento
+                  atiende dudas, califica prospectos, cotiza servicios y agenda reuniones directo en
+                  tu calendario.
+                </p>
+
+                <ol class="pipeline-steps" id="pipeline-steps">
+                  <li class="pipeline-step">
+                    <span class="step-num">01</span>
+                    <div>
+                      <strong>Captura multicanal</strong>
+                      <span>WhatsApp Business, chat web o formulario inteligente.</span>
+                    </div>
+                  </li>
+                  <li class="pipeline-step">
+                    <span class="step-num">02</span>
+                    <div>
+                      <strong>Comprensión contextual con IA</strong>
+                      <span>Consulta catálogo, reglas comerciales e historial del cliente.</span>
+                    </div>
+                  </li>
+                  <li class="pipeline-step">
+                    <span class="step-num">03</span>
+                    <div>
+                      <strong>Acción &amp; registro en CRM</strong>
+                      <span>Asigna score, etiqueta el lead y agenda cita sin fricción.</span>
+                    </div>
+                  </li>
+                  <li class="pipeline-step">
+                    <span class="step-num">04</span>
+                    <div>
+                      <strong>Seguimiento autónomo</strong>
+                      <span>Notifica al equipo comercial o envía recordatorios automáticos.</span>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Canvas Container -->
+            <div class="automation-stage glass-panel reveal">
+              <canvas
+                id="automation-canvas"
+                aria-label="Visualización 3D interactiva del ecosistema de automatización Codisarte"
+              ></canvas>
+              <div class="stage-hud stage-hud--top">
+                <span class="hud-pill">
+                  <span class="status-dot"></span>
+                  <span id="hud-mode-label">Núcleo: Bots de IA 24/7</span>
+                </span>
+                <span class="hud-telemetry" id="hud-telemetry">LATENCIA: 18ms · NODOS: 7</span>
+              </div>
+              <div class="stage-hud stage-hud--bottom">
+                <span>Arrastra para rotar el ecosistema 3D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Timeline -->
+      <section class="section" id="proceso">
+        <div class="container">
+          <div class="section-header section-header--center reveal">
+            <span class="section-tag">Metodología Codisarte</span>
+            <h2 class="section-title">
+              Del concepto a la <span class="text-gradient">producción automatizada</span>
+            </h2>
+            <p class="section-desc">
+              Un proceso ágil, transparente y enfocado en entregar valor medible desde las primeras
+              semanas.
+            </p>
+          </div>
+
+          <div class="process-grid">
+            <div class="process-step glass-panel reveal">
+              <div class="process-num">01</div>
+              <h3 class="process-title">Estrategia &amp; Arquitectura</h3>
+              <p class="process-text">
+                Auditamos tu embudo, procesos internos y objetivos para definir el mapa técnico de
+                web, bots e integraciones.
+              </p>
+            </div>
+            <div class="process-step glass-panel reveal">
+              <div class="process-num">02</div>
+              <h3 class="process-title">Diseño UI/UX &amp; 3D</h3>
+              <p class="process-text">
+                Prototipamos interfaces de alto impacto visual con identidad azul-púrpura y
+                experiencias 3D que diferencian tu marca.
+              </p>
+            </div>
+            <div class="process-step glass-panel reveal">
+              <div class="process-num">03</div>
+              <h3 class="process-title">Desarrollo, IA &amp; Flujos</h3>
+              <p class="process-text">
+                Programamos tu aplicación web o software a la medida, entrenamos tus bots de IA y
+                conectamos automatizaciones end-to-end.
+              </p>
+            </div>
+            <div class="process-step glass-panel reveal">
+              <div class="process-num">04</div>
+              <h3 class="process-title">Despliegue &amp; Escalado</h3>
+              <p class="process-text">
+                Lanzamos con monitoreo continuo, optimizamos conversiones con métricas reales y
+                escalamos nuevas capacidades contigo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Showcase -->
+      <section class="section" id="proyectos">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag">Casos &amp; Soluciones</span>
+            <h2 class="section-title">
+              Arquitecturas reales listas para <span class="text-gradient">impulsar tu empresa</span>
+            </h2>
+            <p class="section-desc">
+              Haz clic en cualquier solución para conocer su arquitectura, impacto y tecnologías
+              implementadas.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article
+              class="project-card spotlight-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="aurabot"
+              aria-label="Ver detalles de AuraBot AI"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="project-preview project-preview--purple">
+                <span class="project-category">Bot de IA Omnicanal</span>
+                <div class="project-metric-pill">-72% tiempo de respuesta</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">AuraBot AI</h3>
+                <p class="project-desc">
+                  Asistente inteligente para WhatsApp y Web capaz de recomendar productos, cotizar y
+                  agendar citas automáticamente en el CRM.
+                </p>
+                <div class="project-footer">
+                  <span class="project-stack">WhatsApp API · OpenAI · n8n</span>
+                  <span class="project-cta-text">Ver arquitectura →</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card spotlight-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="pulsefunnel"
+              aria-label="Ver detalles de PulseFunnel 360"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="project-preview project-preview--blue">
+                <span class="project-category">Marketing &amp; Automatización</span>
+                <div class="project-metric-pill">+3.4x leads calificados</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">PulseFunnel 360</h3>
+                <p class="project-desc">
+                  Sistema de captación con landing page optimizada, scoring automático, secuencias de
+                  nutrición y atribución de campañas en tiempo real.
+                </p>
+                <div class="project-footer">
+                  <span class="project-stack">Meta Ads · CRM · Webhooks</span>
+                  <span class="project-cta-text">Ver arquitectura →</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card spotlight-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="vortexerp"
+              aria-label="Ver detalles de VortexCloud ERP"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="project-preview project-preview--indigo">
+                <span class="project-category">App Web a la Medida</span>
+                <div class="project-metric-pill">18h/sem ahorradas</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">VortexCloud ERP</h3>
+                <p class="project-desc">
+                  Plataforma SaaS a la medida para control operativo, facturación automatizada, roles
+                  de usuario y reportes ejecutivos en vivo.
+                </p>
+                <div class="project-footer">
+                  <span class="project-stack">React · Node.js · PostgreSQL</span>
+                  <span class="project-cta-text">Ver arquitectura →</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card spotlight-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="novaweb"
+              aria-label="Ver detalles de NovaWeb 3D"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="project-preview project-preview--cyan">
+                <span class="project-category">Web Interactiva 3D</span>
+                <div class="project-metric-pill">99/100 Performance</div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">NovaWeb 3D</h3>
+                <p class="project-desc">
+                  Sitio web corporativo de nueva generación con escenas Three.js responsivas,
+                  microinteracciones fluidas y cotizador conectado a CRM.
+                </p>
+                <div class="project-footer">
+                  <span class="project-stack">Three.js · Vite · GLSL</span>
+                  <span class="project-cta-text">Ver arquitectura →</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Infinite Marquee -->
+      <section class="marquee-section" aria-label="Tecnologías e integraciones">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="tech-pill">Three.js &amp; WebGL</span>
+            <span class="tech-pill">React &amp; Next.js</span>
+            <span class="tech-pill">Node.js &amp; TypeScript</span>
+            <span class="tech-pill">Python &amp; FastAPI</span>
+            <span class="tech-pill">OpenAI &amp; Gemini</span>
+            <span class="tech-pill">WhatsApp Business API</span>
+            <span class="tech-pill">n8n &amp; Make</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Stripe &amp; Pagos</span>
+            <span class="tech-pill">Meta &amp; Google Ads</span>
+            <span class="tech-pill">Cloudflare Edge</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="tech-pill">Three.js &amp; WebGL</span>
+            <span class="tech-pill">React &amp; Next.js</span>
+            <span class="tech-pill">Node.js &amp; TypeScript</span>
+            <span class="tech-pill">Python &amp; FastAPI</span>
+            <span class="tech-pill">OpenAI &amp; Gemini</span>
+            <span class="tech-pill">WhatsApp Business API</span>
+            <span class="tech-pill">n8n &amp; Make</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Stripe &amp; Pagos</span>
+            <span class="tech-pill">Meta &amp; Google Ads</span>
+            <span class="tech-pill">Cloudflare Edge</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Quick Quote Section -->
+      <section class="section" id="contacto">
+        <div class="container">
+          <div class="contact-grid glass-panel reveal">
+            <div class="contact-info">
+              <div class="contact-brand-badge">
+                <img
+                  src="./assets/codisarte-icon.png"
+                  alt="Ícono Codisarte"
+                  width="36"
+                  height="36"
+                />
+                <span>Hablemos de tu próximo salto digital</span>
+              </div>
+
+              <h2 class="section-title">
+                Construyamos algo <span class="text-gradient">extraordinario</span>
+              </h2>
+              <p class="section-desc">
+                Cuéntanos qué necesitas: una web con animaciones 3D, un bot de IA atendiendo tu
+                WhatsApp, automatizar tu marketing o desarrollar una aplicación desde cero.
+              </p>
+
+              <div class="contact-channels">
+                <div class="channel-item">
+                  <span class="channel-label">Correo directo</span>
+                  <a href="mailto:hola@codisarte.com" class="channel-value">hola@codisarte.com</a>
+                </div>
+                <div class="channel-item">
+                  <span class="channel-label">Atención comercial</span>
+                  <span class="channel-value">Lun – Vie · Respuesta en menos de 2h</span>
+                </div>
+                <div class="channel-item">
+                  <span class="channel-label">Cobertura</span>
+                  <span class="channel-value">Proyectos remotos en LATAM, EE. UU. y España</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label class="form-label">¿Qué solución buscas? (puedes elegir varias)</label>
+                <div class="chip-group" id="service-chips" role="group" aria-label="Servicios de interés">
+                  <button type="button" class="service-chip is-selected" data-service="Aplicación Web">
+                    Aplicación Web
+                  </button>
+                  <button type="button" class="service-chip" data-service="Bot de IA">
+                    Bot de IA
+                  </button>
+                  <button type="button" class="service-chip" data-service="Marketing & Automatización">
+                    Marketing &amp; Automatización
+                  </button>
+                  <button type="button" class="service-chip" data-service="App a la Medida">
+                    App a la Medida
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Nombre completo *</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    class="form-input"
+                    placeholder="Tu nombre"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="contact-company" class="form-label">Empresa o marca</label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    class="form-input"
+                    placeholder="Nombre de tu negocio"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Correo o WhatsApp *</label>
+                <input
+                  id="contact-email"
+                  name="contact"
+                  type="text"
+                  class="form-input"
+                  placeholder="nombre@empresa.com o +52 ..."
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Cuéntanos sobre tu proyecto *</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  class="form-input form-textarea"
+                  placeholder="Ej. Queremos renovar nuestra web con 3D y conectar un bot de IA en WhatsApp con nuestro CRM..."
+                  required
+                ></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
+                Solicitar propuesta personalizada
+              </button>
+
+              <div class="form-success" id="form-success" hidden>
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <div>
+                  <strong>¡Solicitud recibida con éxito!</strong>
+                  <p id="form-success-summary">
+                    Nuestro equipo revisará los detalles de tu proyecto y te contactará muy pronto.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-glass btn-sm" id="reset-form-btn">
+                  Enviar otra consulta
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img
+            src="./assets/codisarte-logo.png"
+            alt="Codisarte"
+            class="brand-logo brand-logo--footer"
+            width="150"
+            height="36"
+          />
+          <p class="footer-tagline">
+            Diseño web 3D, bots con inteligencia artificial, marketing automatizado y software a la
+            medida para empresas visionarias.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Navegación</h4>
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#ia-automatizacion">Bots &amp; IA</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#proyectos">Proyectos</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Soluciones</h4>
+          <a href="#servicios">Aplicaciones Web 3D</a>
+          <a href="#servicios">Bots de IA 24/7</a>
+          <a href="#servicios">Marketing Automatizado</a>
+          <a href="#servicios">Software a la Medida</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Conecta</h4>
+          <a href="#contacto">Cotizar proyecto</a>
+          <a href="mailto:hola@codisarte.com">hola@codisarte.com</a>
+          <div class="social-row">
+            <a href="#contacto" class="social-pill" aria-label="WhatsApp Codisarte">WA</a>
+            <a href="#contacto" class="social-pill" aria-label="LinkedIn Codisarte">IN</a>
+            <a href="#contacto" class="social-pill" aria-label="Instagram Codisarte">IG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Codisarte. Todos los derechos reservados.</span>
+        <span>Hecho con ingeniería web &amp; Three.js</span>
+      </div>
+    </footer>
+
+    <!-- Project Architecture Modal -->
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-card glass-panel">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar modal">
+          ✕
+        </button>
+        <span class="section-tag" id="modal-category">Categoría</span>
+        <h3 class="modal-title" id="modal-title">Título del proyecto</h3>
+        <p class="modal-subtitle" id="modal-impact">Impacto</p>
+
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h4>El reto</h4>
+            <p id="modal-challenge"></p>
+          </div>
+          <div class="modal-block">
+            <h4>La solución Codisarte</h4>
+            <p id="modal-solution"></p>
+          </div>
+        </div>
+
+        <div class="modal-stack" id="modal-stack"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="modal-quote-btn">
+            Quiero una solución similar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
