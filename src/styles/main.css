@@ -1519,3 +1519,75 @@ html.has-reveal main > section:not(#inicio) .reveal:not(.is-visible) {
     animation: none;
   }
 }
+
+/* Legal pages (privacidad, eliminacion-de-datos, terminos) */
+.legal-page {
+  padding-top: calc(var(--header-height) + 3rem);
+  padding-bottom: 4.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.legal-card {
+  width: min(100% - 2.5rem, 860px);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glow);
+}
+
+.legal-card h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.legal-card h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+.legal-card h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--cyan-400);
+}
+
+.legal-card p,
+.legal-card li {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.legal-card ul,
+.legal-card ol {
+  padding-left: 1.3rem;
+}
+
+.legal-card a {
+  color: var(--cyan-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-meta {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 1.5rem;
+}
+
+.legal-toc {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem 1rem 2.4rem;
+  background: rgba(15, 23, 52, 0.6);
+  border: 1px solid var(--border-blue);
+  border-radius: var(--radius-md);
+}
